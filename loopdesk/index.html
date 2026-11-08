@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07060F">
+  <meta name="description" content="LoopDesk privacy policy — learn how LoopDesk handles audio analysis, local device connections, app settings and support messages.">
+  <title>Privacy Policy — LoopDesk</title>
+  <style>
+    :root { --bg:#07060f; --panel:#121020; --panel2:#17132a; --white:#f7f3ff; --muted:#b9accd; --border:rgba(203,180,255,.14); --cyan:#19e3ff; --violet:#b14dff; --pink:#ff3dcf; --orange:#ff981c; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--white); background:var(--bg); font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; line-height:1.7; font-size:17px; -webkit-font-smoothing:antialiased; }
+    a { color:#86edff; text-decoration-thickness:1px; text-underline-offset:3px; }
+    a:hover { color:#d2faff; }
+    a:focus-visible { outline:3px solid var(--cyan); outline-offset:4px; border-radius:3px; }
+    .page { position:relative; isolation:isolate; overflow:hidden; min-height:100vh; }
+    .page:before { content:""; position:absolute; z-index:-3; inset:0 0 auto; height:880px; background:radial-gradient(ellipse 650px 440px at 75% 38%, rgba(112,31,159,.19), transparent 72%), radial-gradient(ellipse 540px 380px at 15% 38%, rgba(0,198,242,.09), transparent 72%), linear-gradient(#07060f, #0c0819 74%, #07060f); }
+    .grid-effect { position:absolute; pointer-events:none; z-index:-2; left:-20%; right:-20%; top:465px; height:450px; opacity:.30; transform:perspective(300px) rotateX(65deg); transform-origin:top center; background-image:linear-gradient(rgba(75,62,129,.34) 1px,transparent 1px),linear-gradient(90deg,rgba(75,62,129,.34) 1px,transparent 1px); background-size:62px 62px; mask-image:linear-gradient(transparent,black 20%,transparent 96%); }
+    .signal { position:absolute; z-index:-1; pointer-events:none; top:440px; left:50%; width:1700px; max-width:none; height:225px; transform:translateX(-50%); opacity:.8; }
+    .signal .main { fill:none; stroke:url(#signal-gradient); stroke-width:3.7; stroke-linecap:round; }
+    .signal .glow { fill:none; stroke:url(#signal-gradient); stroke-width:24; opacity:.28; filter:blur(13px); }
+    header { max-width:1080px; margin:auto; display:flex; justify-content:space-between; align-items:center; padding:27px 28px 0; }
+    .brand { display:flex; align-items:center; gap:13px; font-weight:850; letter-spacing:-.035em; font-size:22px; color:var(--white); text-decoration:none; }
+    .mark { width:39px; height:39px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(145deg,#241224,#171325); box-shadow:inset 0 0 0 1px rgba(255,169,67,.27), 0 0 25px rgba(245,82,151,.08); }
+    .mark svg { width:32px; }
+    .header-link { color:#e8dbfb; font-size:14px; text-decoration:none; border:1px solid var(--border); padding:8px 14px; border-radius:999px; background:rgba(17,13,33,.66); }
+    .content { max-width:900px; padding:0 28px 100px; margin:auto; }
+    .hero { padding:105px 0 58px; }
+    .eyebrow { color:#c8a0ff; letter-spacing:.21em; font-size:12px; font-weight:800; text-transform:uppercase; }
+    h1 { font-size:clamp(46px,8vw,88px); line-height:1.08; letter-spacing:-.057em; margin:18px 0 20px; font-weight:840; }
+    h1 span { color:transparent; background:linear-gradient(92deg,#e1faff 0%, #bda0ff 45%, #f6a3e8 100%); background-clip:text; -webkit-background-clip:text; }
+    .intro { max-width:710px; color:#cfbfdf; font-size:clamp(18px,2.4vw,21px); line-height:1.62; margin:0 0 25px; }
+    .update { font-size:13px; letter-spacing:.025em; color:#9f90b5; }
+    .quick { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; margin:0 0 44px; }
+    .quick-card { border:1px solid var(--border); background:linear-gradient(153deg,rgba(27,21,46,.96),rgba(11,10,20,.96)); border-radius:18px; padding:18px; min-height:152px; }
+    .quick-card svg { width:23px; height:23px; margin-bottom:8px; color:var(--cyan); }
+    .quick-card:nth-child(2) svg { color:#c58dff; }
+    .quick-card:nth-child(3) svg { color:var(--pink); }
+    .quick-card strong { display:block; font-size:15px; line-height:1.3; margin-bottom:6px; }
+    .quick-card p { color:var(--muted); font-size:13.5px; line-height:1.5; margin:0; }
+    .section { border-top:1px solid var(--border); padding:30px 4px 27px; }
+    .section h2 { font-size:24px; letter-spacing:-.035em; line-height:1.27; margin:0 0 12px; }
+    .section p { color:#c6bbd7; margin:0 0 14px; }
+    .section p:last-child { margin-bottom:0; }
+    ul { padding:0 0 0 23px; margin:0 0 10px; color:#c6bbd7; }
+    li { padding:4px 0; }
+    .section strong { color:#f6f1ff; }
+    .contact { border:1px solid rgba(115,220,255,.27); background:linear-gradient(125deg,rgba(34,40,66,.72),rgba(29,13,45,.75)); border-radius:22px; padding:26px; margin-top:26px; }
+    .contact h2 { margin:0 0 6px; font-size:23px; letter-spacing:-.02em; }
+    .contact p { color:#c9bbdb; margin:0 0 15px; }
+    .mail { display:inline-flex; align-items:center; gap:9px; background:linear-gradient(90deg,#19e3ff,#ab76ff); color:#0b0716; font-weight:800; text-decoration:none; border-radius:11px; padding:10px 17px; font-size:15px; }
+    .mail:hover { color:#07060f; filter:brightness(1.09); }
+    footer { padding:36px 28px 40px; border-top:1px solid var(--border); max-width:1080px; margin:auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:13px; color:#8e84a1; }
+    footer a { color:#b2a3c9; }
+    @media (max-width:700px) { .hero {padding:74px 0 45px;} .quick {grid-template-columns:1fr;} .quick-card {min-height:unset;} .content {padding-left:22px;padding-right:22px;} header {padding:20px 22px 0;} .signal {top:520px;} .section h2 {font-size:21px;} .contact {padding:22px;} }
+    @media (prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} }
+  </style>
+</head>
+<body>
+<div class="page">
+ <div class="grid-effect" aria-hidden="true"></div>
+ <svg class="signal" viewBox="0 0 1700 225" preserveAspectRatio="none" aria-hidden="true" role="presentation"><defs><linearGradient id="signal-gradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#19e3ff"/><stop offset=".5" stop-color="#b14dff"/><stop offset="1" stop-color="#ff3dcf"/></linearGradient></defs><path class="glow" d="M0 154 C90 154 91 55 187 86 S295 212 405 131 S534 59 638 133 S779 205 885 108 S1050 40 1151 124 S1321 173 1439 85 S1599 117 1700 48"/><path class="main" d="M0 154 C90 154 91 55 187 86 S295 212 405 131 S534 59 638 133 S779 205 885 108 S1050 40 1151 124 S1321 173 1439 85 S1599 117 1700 48"/></svg>
+ <header>
+   <div class="brand"><span class="mark"><svg viewBox="0 0 48 38" aria-hidden="true"><defs><linearGradient id="loop-g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc13d"/><stop offset="1" stop-color="#ff7516"/></linearGradient></defs><path d="M24 19 C14 4 4 7 4 19 C4 31 14 34 24 19 C34 4 44 7 44 19 C44 31 34 34 24 19" fill="none" stroke="url(#loop-g)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></span>LoopDesk</div>
+   <a class="header-link" href="https://mrbradsmusic.com/">Mr. Brad's Music</a>
+ </header>
+ <main class="content">
+   <section class="hero" aria-labelledby="title"><div class="eyebrow">Your sound. Your control.</div><h1 id="title">Privacy <span>Policy.</span></h1><p class="intro">LoopDesk helps musicians monitor audio and control live mixes across connected devices. This policy explains what information those features use and the choices available to you.</p><div class="update">Effective November 7, 2026 · Applies to the LoopDesk app and its AUv3 extensions</div></section>
+   <div class="quick" aria-label="Privacy overview">
+     <div class="quick-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l3-8 4 16 3-8 2 3h5"/></svg><strong>Audio processing</strong><p>Analysis and effects are designed to run in your performance environment.</p></div>
+     <div class="quick-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="8" height="14" rx="2"/><rect x="14" y="5" width="8" height="14" rx="2"/><path d="M11 9l2 2-2 2"/></svg><strong>Connected devices</strong><p>Paired devices can exchange mixing controls, levels and connection information.</p></div>
+     <div class="quick-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><strong>Your choices</strong><p>You choose when to connect devices and can remove locally saved app data.</p></div>
+   </div>
+   <section class="section"><h2>1. Information LoopDesk handles</h2><p>To provide live mixing and audio tools, LoopDesk may process <strong>audio signals, meter readings, frequency-analysis summaries, channel names, fader positions, MIDI messages, processing parameters, presets and session settings</strong>. This information is used to display and manage the audio experience you request.</p><p>The AUv3 audio features are designed to process audio within the device and compatible host environment. The remote mixing workflow is designed to exchange control and monitoring data between devices you choose to connect; it does not require uploading your raw performance audio to a LoopDesk server.</p></section>
+   <section class="section"><h2>2. Bluetooth and local-network connections</h2><p>If you enable remote mixing, LoopDesk may use Bluetooth and/or a local Wi-Fi network to discover and connect to your other devices. For the connection to function, connected devices may exchange <strong>control messages, meter or spectrum summaries, device or session identifiers and connection status</strong>. Information sent to a connected device can be accessed by the person operating that device.</p><p>You can disconnect a remote device or withdraw Bluetooth or local-network permissions through available app controls and iPadOS settings. Available connections depend on the version and features installed.</p></section>
+   <section class="section"><h2>3. Local settings and saved projects</h2><p>LoopDesk and compatible host apps may save presets, channel labels, mappings, preferences and AUv3 state on your device or within a host project so that you can restore your setup. The storage and retention of a saved host project, device backup or synced copy may also depend on your host app and Apple settings.</p></section>
+   <section class="section"><h2>4. Support messages and diagnostics</h2><p>If you contact us for help, we receive the contact details and information that you choose to share and use them to respond to your request. Apple may make crash reports or performance diagnostics available to developers according to your Apple device and analytics settings.</p><p>LoopDesk does not need your contacts, photos or precise location to provide its core remote mixing controls. If future features introduce additional data collection or third-party services, this policy and any applicable app disclosures will need to be updated.</p></section>
+   <section class="section"><h2>5. Sharing and other services</h2><p>LoopDesk's connected-device features share technical performance information with devices you intentionally connect. The app may also work alongside independent hosts, plugins, mixer applications and hardware, which are governed by their own privacy practices. We do not sell information shared through LoopDesk's core performance features for advertising.</p><p>Apple's App Store, TestFlight, device services and payment systems operate under Apple's own privacy notices and settings.</p></section>
+   <section class="section"><h2>6. Retention, control and deletion</h2><p>Locally saved LoopDesk data generally remains until you clear it through available controls or remove the app. Projects stored by another host and copies in backups may need to be deleted separately. To ask about deletion of correspondence or other information you have sent directly to us, contact us below. We may retain information where reasonably necessary to respond to requests or meet legal obligations.</p></section>
+   <section class="section"><h2>7. This website</h2><p>This privacy page is a static website without advertising trackers or analytics scripts embedded in the page. The hosting provider may process ordinary connection data, such as IP addresses and request logs, to deliver the website and protect its service.</p></section>
+   <section class="section"><h2>8. Policy updates</h2><p>We may revise this policy when LoopDesk's functionality or data practices change. The updated version will be posted here with a revised effective date. This policy applies to LoopDesk; it does not override the privacy practices of independent apps and services you choose to use with it.</p></section>
+   <div class="contact" id="contact"><h2>Questions about privacy?</h2><p>LoopDesk is published by Mr. Brad's Music. Contact us with privacy questions or requests relating to information you have sent us.</p><a class="mail" href="mailto:mrbradsmusic@gmail.com?subject=LoopDesk%20Privacy%20Question">Email privacy support <span aria-hidden="true">↗</span></a></div>
+ </main>
+ <footer><span>© 2026 Mr. Brad's Music · LoopDesk</span><span><a href="#title">Back to top</a> &nbsp;·&nbsp; <a href="https://mrbradsmusic.com/">Main website</a></span></footer>
+</div>
+</body>
+</html>
