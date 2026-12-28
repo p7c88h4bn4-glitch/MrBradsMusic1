@@ -195,57 +195,6 @@ window.SITE = {
   ],
 
   /* ----------------------------------------------------------------------
-     9. EDUCATIONAL APPS / LEARNING TOOLS  (Lessons page)
-     - openUrl: link the "Open App" button goes to ("" hides the button)
-     - learnMoreUrl: optional second button ("" hides it)
-     - screenshot: image path or "" for a placeholder
-     ---------------------------------------------------------------------- */
-  apps: [
-    {
-      name: "Mode Wheel",
-      description: "An interactive music theory tool for exploring scales, modes, and chords. See and hear how they connect in real time.",
-      screenshot: "",
-      openUrl: "https://modewheel.netlify.app",
-      learnMoreUrl: ""
-    },
-    {
-      name: "Interval Lab",
-      description: "An interactive ear-training tool for practicing musical intervals with listening exercises and visual patterns.",
-      screenshot: "",
-      openUrl: "https://intervallab.netlify.app",
-      learnMoreUrl: ""
-    },
-    {
-      name: "Harmony Pads",
-      description: "A tool for songwriters to build chord progressions with interactive harmony pads.",
-      screenshot: "",
-      openUrl: "https://harmonypads.netlify.app",
-      learnMoreUrl: ""
-    },
-    {
-      name: "Chord Box Builder",
-      description: "Create clear, customizable chord-box diagrams for guitar lessons, practice materials, and songwriting notes.",
-      screenshot: "",
-      openUrl: "https://chordboxbuilder.netlify.app/",
-      learnMoreUrl: ""
-    },
-    {
-      name: "Tab Builder",
-      description: "Build and organize guitar tablature for lessons, practice, and sharing musical ideas.",
-      screenshot: "",
-      openUrl: "https://tabbuilder.netlify.app/",
-      learnMoreUrl: ""
-    },
-    {
-      name: "More apps coming soon 🎵",
-      description: "Piano Learning App, Drum Learning App, and other educational music tools are in development. Check back soon!",
-      screenshot: "",
-      openUrl: "",
-      learnMoreUrl: ""
-    }
-  ],
-
-  /* ----------------------------------------------------------------------
      10. IMAGE PATHS  (optional)
      Drop photos into /images and set the path here. Leave "" to keep the
      labeled placeholder. The layout never breaks if an image is missing.

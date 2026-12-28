@@ -78,7 +78,6 @@ does not break** — it just falls back to the placeholder.
     { src: "", label: "Add gallery photo" }
   ]
   ```
-- **App screenshots:** set `screenshot` inside each app (see section 4).
 
 Use JPG or PNG, about 1200px wide, under ~400 KB each for fast loading.
 
@@ -103,22 +102,14 @@ videos: [
 
 ---
 
-## 4. How to add educational apps
+## 4. How to change the Apps page
 
-Edit the `apps:` list. Copy one `{ ... }` block (don't forget the comma between
-blocks) to add another app.
+Open `apps.html`. Each app is one `<li class="app-card">` block: copy a block
+to add an app, then change its icon, name, description, and links. Icons live
+in `images/apps/`.
 
-```js
-apps: [
-  {
-    name: "Piano Learning App",
-    description: "Short, friendly description.",
-    screenshot: "images/piano-app.png",   // or "" for a placeholder
-    openUrl: "https://your-app-link.com",  // "" hides the Open App button
-    learnMoreUrl: ""                       // "" hides the Learn More button
-  }
-]
-```
+`learning-tools.html` is hidden. It stays in this folder, but `netlify.toml`
+removes it from every deploy, so nobody can open it on the site.
 
 ---
 

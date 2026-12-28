@@ -249,29 +249,6 @@
     });
   }
 
-  /* ---- Educational apps (Lessons page) --------------------------------- */
-  function initApps() {
-    var mount = $("#apps");
-    if (!mount || !S.apps) return;
-    S.apps.forEach(function (a) {
-      var card = el("article", "card accent-turquoise");
-      var openBtn = a.openUrl
-        ? '<a class="btn btn--primary btn--small" href="' + esc(a.openUrl) + '" target="_blank" rel="noopener">Open App</a>'
-        : '<span class="btn btn--primary btn--small" aria-disabled="true">Open App</span>';
-      var learnBtn = a.learnMoreUrl
-        ? '<a class="btn btn--ghost btn--small" href="' + esc(a.learnMoreUrl) + '" target="_blank" rel="noopener">Learn More</a>'
-        : "";
-      card.innerHTML =
-        photoBox(a.screenshot, "Add app screenshot", "") +
-        '<div class="card__body">' +
-          "<h3>" + esc(a.name) + "</h3>" +
-          "<p>" + esc(a.description) + "</p>" +
-          '<div class="btn-row">' + openBtn + learnBtn + "</div>" +
-        "</div>";
-      mount.appendChild(card);
-    });
-  }
-
   /* ---- Booking: prefill program from ?program= ------------------------- */
   function initBookingPrefill() {
     var select = $("#program-requested");
@@ -316,7 +293,6 @@
     initTestimonials();
     initVideos();
     initGallery();
-    initApps();
     initBookingPrefill();
     initFormSuccess();
     initPhotos();   // run last so JS-injected .photo boxes are included

@@ -1,5 +1,6 @@
 [build]
-  command = ""
+  # learning-tools.html is hidden: kept in GitHub, removed from the live site
+  command = "rm -f learning-tools.html"
   functions = "netlify/functions"
   publish = "."
 
