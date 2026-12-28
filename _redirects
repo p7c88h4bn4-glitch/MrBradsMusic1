@@ -11,3 +11,13 @@
 /motionmidi           /midiplex                 301
 /MotionMIDI           /midiplex                 301
 /motionmidi/privacy   /midiplex                 301
+
+# One privacy page for the three Singularity apps
+/singularity          /privacy/singularity      302
+/Singularity          /privacy/singularity      302
+/singularityshape     /privacy/singularity      301
+/SingularityShape     /privacy/singularity      301
+/singularitydrive     /privacy/singularity      301
+/SingularityDrive     /privacy/singularity      301
+/singularityorbit     /privacy/singularity      301
+/SingularityOrbit     /privacy/singularity      301
