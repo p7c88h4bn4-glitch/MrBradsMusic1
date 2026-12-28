@@ -1,0 +1,43 @@
+/* Styles added after the original design. Loaded last on every main page. */
+
+/* ==========================================================================
+   SHOW LIST (Home and Upcoming Events)
+   ========================================================================== */
+.event-list { list-style: none; padding: 0; margin: 0 auto; max-width: 760px; display: grid; gap: 14px; }
+.event-item { display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: center; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
+.event-item--note { display: block; text-align: center; padding: 28px 20px; }
+.event-item--note p { margin: 0; }
+.event-date { background: var(--grape-deep); color: #fff; border-radius: 14px; padding: 8px 4px; text-align: center; font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
+.event-date span { display: block; font-size: 0.85rem; }
+.event-date strong { display: block; font-size: 1.7rem; line-height: 1.05; }
+.event-details { min-width: 0; }
+.event-details h3 { margin: 0 0 2px; overflow-wrap: anywhere; }
+.event-details p { margin: 0; color: var(--ink-soft); font-size: 1rem; overflow-wrap: anywhere; }
+.month-title { max-width: 760px; margin: 36px auto 14px; }
+#calendar-list > .month-title:first-child { margin-top: 0; }
+
+/* ==========================================================================
+   HOME: program cards and About
+   ========================================================================== */
+@media (min-width: 640px) { .grid--programs { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1080px) { .grid--programs { grid-template-columns: repeat(4, 1fr); } }
+.program__body .btn { margin: 4px 8px 4px 0; }
+.about { display: grid; gap: 28px; align-items: center; }
+.about img { width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+@media (min-width: 860px) { .about { grid-template-columns: 1fr 1fr; gap: 48px; } }
+.quote-grid--one { max-width: 680px; margin-left: auto; margin-right: auto; }
+
+/* ==========================================================================
+   FOOTER: readable text and social icons
+   ========================================================================== */
+.site-footer .muted { color: #cfc6df; }
+.site-footer a.btn--sun { color: var(--ink); }
+
+/* ==========================================================================
+   PHONE MENU: keep the closed menu from widening the page
+   ========================================================================== */
+html { overflow-x: clip; }
+@media (max-width: 979px) {
+  .nav__menu { transition: transform 0.25s ease, visibility 0s linear 0s; }
+  .nav__menu:not(.is-open) { visibility: hidden; box-shadow: none; transition: transform 0.25s ease, visibility 0s linear 0.25s; }
+}

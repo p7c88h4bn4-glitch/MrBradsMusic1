@@ -45,6 +45,7 @@ window.SITE = {
      - accent: "coral" | "marigold" | "turquoise" | "grape"
      - programParam: the value sent to the Booking page (keep as-is)
      - comingSoon: true/false
+     - detailsUrl: optional page for the "Fees and details" button
      ---------------------------------------------------------------------- */
   programs: [
     {
@@ -69,6 +70,7 @@ window.SITE = {
         "Guitar, piano, violin, banjo, mandolin, flute, bass, percussion, looping, and more"
       ],
       buttonLabel: "Book The Mr. Brad Show",
+      detailsUrl: "mr-brad-show.html",
       programParam: "The Mr. Brad Show",
       imageLabel: "Add program photo"
     },
@@ -101,9 +103,9 @@ window.SITE = {
       name: "Mr. Brad's Musical Spaceship",
       accent: "grape",
       image: "images/spaceship.jpg",
-      comingSoon: true,
+      comingSoon: false,
       tagline: "A musical journey through the solar system.",
-      audience: "Designed for school assemblies, libraries, and family science nights.",
+      audience: "Best for ages 5–10. Great for school assemblies, libraries, and family science nights.",
       shortDescription:
         "Blast off through the solar system with original planet songs, science concepts, video, and audience participation.",
       details:
@@ -114,7 +116,8 @@ window.SITE = {
         "Video & visual elements",
         "Audience participation"
       ],
-      buttonLabel: "Request Info",
+      buttonLabel: "Book Musical Spaceship",
+      detailsUrl: "musical-spaceship.html",
       programParam: "Mr. Brad's Musical Spaceship",
       imageLabel: "Add spaceship image"
     },
@@ -139,6 +142,7 @@ window.SITE = {
         "Indoor or outdoor"
       ],
       buttonLabel: "Book a Birthday Party",
+      detailsUrl: "birthday-party-info.html",
       programParam: "Birthday Parties",
       imageLabel: "Add birthday party photo"
     }
@@ -153,20 +157,24 @@ window.SITE = {
   ],
 
   /* ----------------------------------------------------------------------
-     6. TESTIMONIALS  (Home preview + Media page)
+     6. TESTIMONIALS  (Home, Birthday Parties, and Booking pages)
+     - showOn: extra pages for this quote, "birthday" or "booking"
      ---------------------------------------------------------------------- */
   testimonials: [
     {
       quote: "We love having Mr. Brad at our library! He is a regular part of our programming, and families always ask when he'll be back. His combination of music, audience participation, and positive energy keeps children engaged from beginning to end. His performances are consistently a favorite among our patrons!",
-      source: "Cassidy, Youth Services Librarian"
+      source: "Cassidy, Youth Services Librarian",
+      showOn: ["booking"]
     },
     {
       quote: "Mr. Brad came to my son's 3rd birthday party, and he was absolutely amazing! His songs, incredible talent playing several musical instruments, and fun, energetic personality kept the kids completely engaged from beginning to end. It was truly the highlight of the birthday party!\n\nBabies, toddlers, and older kids were all dancing, singing, listening, and completely captivated by the show. It was so special to see children of all ages having such a great time together.\n\nI highly recommend Mr. Brad for any children's event. You won't regret it! He brings so much fun, joy, and excitement, and helped make my son's birthday incredibly memorable!",
-      source: "Johana, Birthday Party Mom"
+      source: "Johana, Birthday Party Mom",
+      showOn: ["birthday"]
     },
     {
       quote: "Mr. Brad has been a beloved part of The Robin’s Nest Preschool for many years, and our children absolutely adore him! His high-energy, interactive performances and exceptional musical talent keep children engaged from start to finish. He has a wonderful gift for connecting with young learners while introducing them to a variety of instruments in a fun and memorable way. We wholeheartedly recommend Mr. Brad to any school, church, or organization looking for an outstanding children's entertainer!",
-      source: "Anne Martinelli, Director, The Robin's Nest Preschool"
+      source: "Anne Martinelli, Director, The Robin's Nest Preschool",
+      showOn: ["booking"]
     }
   ],
 

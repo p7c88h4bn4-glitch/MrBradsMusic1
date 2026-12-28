@@ -160,6 +160,8 @@
         return "<li>" + esc(f) + "</li>";
       }).join("");
       var bookHref = "booking.html?program=" + encodeURIComponent(p.programParam || p.name);
+      var details = p.detailsUrl
+        ? ' <a class="btn btn--ghost" href="' + esc(p.detailsUrl) + '" aria-label="Fees and details: ' + esc(p.name) + '">Fees and details</a>' : "";
       sec.innerHTML =
         '<div class="program__grid">' +
           '<div class="program__media">' + photoBox(p.image || "", p.imageLabel) + "</div>" +
@@ -170,7 +172,7 @@
             '<span class="program__audience">' + esc(p.audience) + "</span>" +
             "<p>" + esc(p.details) + "</p>" +
             '<ul class="feature-list">' + features + "</ul>" +
-            '<a class="btn btn--primary" href="' + bookHref + '">' + esc(p.buttonLabel) + "</a>" +
+            '<a class="btn btn--primary" href="' + bookHref + '">' + esc(p.buttonLabel) + "</a>" + details +
           "</div>" +
         "</div>";
       mount.appendChild(sec);
@@ -190,7 +192,10 @@
     if (!mounts.length || !S.testimonials) return;
     mounts.forEach(function (mount) {
       var limit = parseInt(mount.getAttribute("data-testimonials"), 10);
-      var list = isNaN(limit) ? S.testimonials : S.testimonials.slice(0, limit);
+      var page = mount.getAttribute("data-testimonials");
+      var list = isNaN(limit)
+        ? S.testimonials.filter(function (t) { return !page || (t.showOn || []).indexOf(page) > -1; })
+        : S.testimonials.slice(0, limit);
       list.forEach(function (t) {
         var paragraphs = esc(t.quote).split("\n\n").map(function (paragraph) {
           return "<p>" + paragraph + "</p>";

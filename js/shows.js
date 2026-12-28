@@ -1,11 +1,12 @@
-/* Fills the Upcoming Events page from /api/shows.
+/* Fills the Upcoming Events page and the Home page preview from /api/shows.
    Times arrive as Eastern clock times, so they are formatted as UTC here
    to show the same local show time to every visitor. */
 (function () {
   "use strict";
   var comingUp = document.getElementById("coming-up");
   var full = document.getElementById("calendar-list");
-  if (!comingUp || !full) return;
+  var home = document.getElementById("home-shows");
+  if (!home && (!comingUp || !full)) return;
 
   function fmt(ms, options) {
     options.timeZone = "UTC";
@@ -24,7 +25,7 @@
     if (show.end > show.start) text += " – " + fmt(show.end, t);
     return text;
   }
-  function item(show) {
+  function item(show, short) {
     var li = node("li", "event-item");
     var date = node("div", "event-date");
     date.appendChild(node("span", "", fmt(show.start, { month: "short" })));
@@ -33,7 +34,7 @@
     var details = node("div", "event-details");
     details.appendChild(node("h3", "", show.title));
     var time = timeText(show);
-    if (time) details.appendChild(node("p", "", time));
+    if (time && !short) details.appendChild(node("p", "", time));
     if (show.location) {
       var place = node("p");
       var map = node("a", "", show.location);
@@ -46,6 +47,15 @@
     li.appendChild(date);
     li.appendChild(details);
     return li;
+  }
+  /* the next three different shows (a repeating show counts once) */
+  function nextThree(shows) {
+    var seen = {};
+    return shows.filter(function (s) {
+      var key = "k:" + s.title.toLowerCase();
+      if (seen[key]) return false;
+      return (seen[key] = true);
+    }).slice(0, 3);
   }
   function note(text) {
     var li = node("li", "event-item event-item--note");
@@ -63,15 +73,15 @@
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) {
       var shows = data.shows;
+      if (home) {   /* the section stays hidden when there is nothing to show */
+        if (!shows.length) return;
+        home.replaceChildren.apply(home, nextThree(shows).map(function (s) { return item(s, true); }));
+        document.getElementById("home-shows-section").hidden = false;
+        return;
+      }
       if (!shows.length) { message("No public shows on the calendar yet. Check back soon!"); return; }
 
-      /* Coming Up: the next three different shows (a repeating show counts once) */
-      var seen = {};
-      comingUp.replaceChildren.apply(comingUp, shows.filter(function (s) {
-        var key = "k:" + s.title.toLowerCase();
-        if (seen[key]) return false;
-        return (seen[key] = true);
-      }).slice(0, 3).map(item));
+      comingUp.replaceChildren.apply(comingUp, nextThree(shows).map(function (s) { return item(s); }));
 
       /* Everything, by month */
       full.replaceChildren();
@@ -88,6 +98,6 @@
     })
     .catch(function (err) {
       console.error("Could not load shows:", err);
-      message("The calendar isn't loading right now. Please try again soon, or call (727) 259-4664.");
+      if (!home) message("The calendar isn't loading right now. Please try again soon, or call (727) 259-4664.");
     });
 })();
