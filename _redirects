@@ -1,0 +1,8 @@
+# Short /appname addresses used in the App Store
+/midikid              /privacy/midikid          301
+/musician             /musician-app-privacy     301
+/noisecarver          /privacy/noisecarver      301
+
+# MotionMIDI was renamed MIDIPlex
+/motionmidi           /midiplex                 301
+/motionmidi/privacy   /midiplex                 301
