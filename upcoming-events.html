@@ -584,6 +584,20 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
   </style>
   <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .event-list { list-style: none; padding: 0; margin: 0 auto; max-width: 760px; display: grid; gap: 14px; }
+    .event-item { display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: center; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
+    .event-item--note { display: block; text-align: center; padding: 28px 20px; }
+    .event-item--note p { margin: 0; }
+    .event-date { background: var(--grape-deep); color: #fff; border-radius: 14px; padding: 8px 4px; text-align: center; font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
+    .event-date span { display: block; font-size: 0.85rem; }
+    .event-date strong { display: block; font-size: 1.7rem; line-height: 1.05; }
+    .event-details { min-width: 0; }
+    .event-details h3 { margin: 0 0 2px; overflow-wrap: anywhere; }
+    .event-details p { margin: 0; color: var(--ink-soft); font-size: 1rem; overflow-wrap: anywhere; }
+    .month-title { max-width: 760px; margin: 36px auto 14px; }
+    #calendar-list > .month-title:first-child { margin-top: 0; }
+  </style>
 </head>
 <body>
 
@@ -622,7 +636,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
       <div class="container center">
         <p class="eyebrow">Out & About</p>
         <h1>Upcoming Events</h1>
-        <p class="lead muted" style="max-width:680px;margin:0 auto">See where Mr. Brad is performing next. Add the calendar below to your phone to stay updated.</p>
+        <p class="lead muted" style="max-width:680px;margin:0 auto">See where Mr. Brad is performing next. Subscribe below to get his shows in your own calendar.</p>
       </div>
     </section>
 
@@ -634,94 +648,29 @@ a { color: var(--accent); text-underline-offset: 3px; }
           <p class="eyebrow">Next shows</p>
           <h2>Coming Up</h2>
         </div>
-        <ul class="event-list" id="upcoming-events-list" style="margin-top: 32px;">
-          <li class="event-item" style="grid-template-columns: 1fr; text-align: center;">
-            <div class="event-details">
-              <p class="muted">Loading upcoming events...</p>
-            </div>
-          </li>
+        <ul class="event-list" id="coming-up" style="margin-top: 32px;">
+          <li class="event-item event-item--note"><p>Loading upcoming shows...</p></li>
         </ul>
       </div>
     </section>
-
-    <script>
-      // Fetch upcoming events from the Netlify Function
-      (function() {
-        var monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-        
-        function formatTime(d) {
-          if (!d) return '';
-          var h = d.getHours();
-          var m = d.getMinutes();
-          var ampm = h >= 12 ? 'PM' : 'AM';
-          h = h % 12;
-          if (h === 0) h = 12;
-          var mStr = m < 10 ? '0' + m : '' + m;
-          if (m === 0) return h + ':00 ' + ampm;
-          return h + ':' + mStr + ' ' + ampm;
-        }
-        
-        function renderEvents(events) {
-          var list = document.getElementById('upcoming-events-list');
-          if (!list) return;
-          
-          if (!events || !events.length) {
-            list.innerHTML = '<li class="event-item" style="grid-template-columns: 1fr; text-align: center;"><div class="event-details"><p class="muted">No upcoming events scheduled yet. Check the calendar below or follow on social media for updates!</p></div></li>';
-            return;
-          }
-          
-          var html = '';
-          events.forEach(function(ev) {
-            var d = new Date(ev.startDate);
-            var month = monthNames[d.getMonth()];
-            var day = d.getDate();
-            var time = formatTime(d);
-            html += '<li class="event-item">';
-            html += '<div class="event-date">';
-            html += '<div style="font-size: 0.8rem; text-transform: uppercase;">' + month + '</div>';
-            html += '<div style="font-size: 1.4rem;">' + day + '</div>';
-            html += '</div>';
-            html += '<div class="event-details">';
-            html += '<h3>' + (ev.title || 'Mr. Brad Show') + '</h3>';
-            if (ev.location) html += '<p class="event-venue">' + ev.location + '</p>';
-            if (time) html += '<p class="event-time">🕐 ' + time + '</p>';
-            html += '</div>';
-            html += '</li>';
-          });
-          list.innerHTML = html;
-        }
-        
-        function showError() {
-          var list = document.getElementById('upcoming-events-list');
-          if (list) {
-            list.innerHTML = '<li class="event-item" style="grid-template-columns: 1fr; text-align: center;"><div class="event-details"><p class="muted">See the full calendar below for upcoming shows.</p></div></li>';
-          }
-        }
-        
-        // Call the Netlify Function
-        fetch('/.netlify/functions/upcoming-events')
-          .then(function(r) { return r.json(); })
-          .then(function(events) {
-            renderEvents(events);
-          })
-          .catch(function(err) {
-            console.error('Error loading events:', err);
-            showError();
-          });
-      })();
-    </script>
 
     <!-- ===== Calendar ===== -->
     <section class="section" style="background:var(--cream-2)">
       <div class="container">
         <div class="center">
           <p class="eyebrow">Full calendar</p>
-          <h2>Calendar</h2>
-          <p class="lead muted" style="max-width:640px;margin:0 auto">This calendar updates automatically when shows are added.</p>
+          <h2>All upcoming shows</h2>
+          <p class="lead muted" style="max-width:640px;margin:0 auto">Get new shows and changes in your own calendar app.</p>
+          <div class="btn-row btn-row--center" style="margin:20px 0 32px">
+            <a class="btn btn--primary" href="webcal://mrbradsmusic.com/shows.ics">Subscribe to shows</a>
+            <a class="btn btn--ghost" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fmrbradsmusic.com%2Fshows.ics" target="_blank" rel="noopener">Add to Google Calendar</a>
+          </div>
         </div>
-        <div id="calendar-mount" style="margin-top:28px"></div>
+        <div id="calendar-list"></div>
       </div>
     </section>
+
+    <script src="js/shows.js" defer></script>
 
     <!-- ===== CTA ===== -->
     <section class="section section--tight">

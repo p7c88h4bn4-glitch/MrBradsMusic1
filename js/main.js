@@ -121,27 +121,6 @@
     });
   }
 
-  /* ---- Google Calendar embed ------------------------------------------- */
-  function initCalendar() {
-    var mount = $("#calendar-mount");
-    if (!mount) return;
-    var url = (S.googleCalendarEmbedUrl || "").trim();
-    if (url) {
-      var frame = el("div", "calendar-frame");
-      var iframe = el("iframe");
-      iframe.src = url;
-      iframe.title = "Mr. Brad — upcoming events calendar";
-      iframe.loading = "lazy";
-      iframe.setAttribute("frameborder", "0");
-      frame.appendChild(iframe);
-      mount.appendChild(frame);
-    } else {
-      mount.appendChild(el("div", "calendar-placeholder",
-        '<div class="emoji">🗓️</div><h3>Public events calendar coming soon.</h3>' +
-        '<p class="muted">Check back soon — or reach out to ask about upcoming shows.</p>'));
-    }
-  }
-
   /* ---- a reusable photo box (string) ------------------------------------ */
   function photoBox(src, label, extraClass) {
     return '<div class="photo ' + (extraClass || "") + '"' +
@@ -331,7 +310,6 @@
     initNav();
     initTipBar();
     initBusiness();
-    initCalendar();
     initProgramCards();
     initProgramDetails();
     initGoodFor();

@@ -122,25 +122,24 @@ apps: [
 
 ---
 
-## 5. How to set up the Google Calendar embed
+## 5. How the Upcoming Events page works
 
-Upcoming Events on the Home page pulls straight from your Google Calendar, so
-you never update the website by hand — just add events to your calendar.
+The page reads your **Mr. Brad Shows** iCloud calendar. Add, change, or delete a
+show in Apple Calendar and the page follows. Finished shows drop off.
 
-1. Open **Google Calendar** on a computer.
-2. Make the calendar **public**: Settings → your calendar → *Access permissions*
-   → check **Make available to public**.
-3. In that same settings page, scroll to **Integrate calendar** and copy the
-   **Embed code**. It looks like:
-   `<iframe src="https://calendar.google.com/calendar/embed?src=...">`
-4. Copy **only the `src="..."` URL** (the part inside the quotes).
-5. Paste it into `content.js`:
-   ```js
-   googleCalendarEmbedUrl: "https://calendar.google.com/calendar/embed?src=...",
-   ```
+**Private jobs stay off the site.** A calendar entry is hidden when:
 
-If you leave it empty (`""`), the site shows a tidy
-"Public events calendar coming soon." message instead.
+- its title is a single word, like a first name
+- its title contains private, lesson, birthday, b-day, party, student,
+  tentative, hold, or personal
+
+A two-word title such as a first and last name WILL show, so add "private" to
+it. The word list is `PRIVATE_WORDS` in `netlify/lib/calendar.mjs`.
+
+The calendar's link is saved in Netlify as `SHOWS_CALENDAR_URL` (Project
+configuration → Environment variables). Don't put it in these files, because
+the link itself opens the whole calendar, private jobs included. If you change
+it in Netlify, redeploy the site.
 
 ---
 

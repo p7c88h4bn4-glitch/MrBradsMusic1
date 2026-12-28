@@ -34,12 +34,10 @@ window.SITE = {
   },
 
   /* ----------------------------------------------------------------------
-     3. GOOGLE CALENDAR  (Upcoming Events on the Home page)
-     Paste the SRC url from your Google Calendar "Embed code" here.
-     Leave it as "" to show a friendly "coming soon" placeholder.
-     See README.md → "How to set up the Google Calendar embed".
+     3. UPCOMING EVENTS
+     Nothing to edit here. Shows come from the "Mr. Brad Shows" iCloud calendar.
+     See README.md → "How the Upcoming Events page works".
      ---------------------------------------------------------------------- */
-  googleCalendarEmbedUrl: "https://calendar.google.com/calendar/embed?src=mrbradsmusic%40gmail.com",
 
   /* ----------------------------------------------------------------------
      4. PROGRAMS
